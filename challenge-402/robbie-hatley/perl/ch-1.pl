@@ -55,7 +55,7 @@ Output is to STDOUT and will be each input followed by the corresponding output.
       return '' unless $x =~ m/\A[1-9][0-9]*\z/;
       my $hex = Math::BigInt->new($x)->to_hex();
       $hex =~ y/abcdef01/ABCDEFOI/;
-      return '' unless $hex =~ m/^[ABCDEFOI]+$/;
+      return '' unless $hex =~ m/\A[ABCDEFOI]+\z/;
       $hex;
    }
 
