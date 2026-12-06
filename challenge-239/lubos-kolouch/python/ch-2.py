@@ -1,28 +1,31 @@
-# Python implementation of the "Consistent Strings" problem
-from typing import List
+#!/usr/bin/env python3
+"""Consistent Strings - Perl Weekly Challenge 239, Task 2."""
 
-def count_consistent_strings(strings: List[str], allowed: str) -> int:
-    """
-    Given a list of strings and an allowed string with distinct characters,
-    this function returns the number of consistent strings in the list.
-    A string is consistent if all its characters are in the allowed string.
-    """
-    # Convert the allowed string into a set for faster lookup
+from __future__ import annotations
+
+import unittest
+
+
+def count_consistent_strings(strings: list[str], allowed: str) -> int:
+    """Return the count of strings whose characters all appear in allowed."""
     allowed_set = set(allowed)
-    
-    # Initialize the counter for consistent strings
-    count = 0
-    
-    # Iterate through each string in the list
-    for string in strings:
-        # Check if all characters in the string are in the allowed set
-        if all(char in allowed_set for char in string):
-            count += 1
-            
-    return count
+    return sum(1 for s in strings if all(ch in allowed_set for ch in s))
 
-# Test the function
-assert count_consistent_strings(["ad", "bd", "aaab", "baa", "badab"], "ab") == 2
-assert count_consistent_strings(["a", "b", "c", "ab", "ac", "bc", "abc"], "abc") == 7
-assert count_consistent_strings(["cc", "acd", "b", "ba", "bac", "bad", "ac", "d"], "cad") == 4
 
+class TestConsistentStrings(unittest.TestCase):
+    """Unit tests for the count_consistent_strings function."""
+
+    def test_cases(self) -> None:
+        """Verify all challenge examples."""
+        cases: list[tuple[list[str], str, int]] = [
+            (["ad", "bd", "aaab", "baa", "badab"], "ab", 2),
+            (["a", "b", "c", "ab", "ac", "bc", "abc"], "abc", 7),
+            (["cc", "acd", "b", "ba", "bac", "bad", "ac", "d"], "cad", 4),
+        ]
+        for strings, allowed, expected in cases:
+            with self.subTest(strings=strings, allowed=allowed):
+                self.assertEqual(count_consistent_strings(strings, allowed), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

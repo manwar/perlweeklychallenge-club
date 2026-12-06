@@ -1,18 +1,30 @@
-# Python code for "Same String" problem
+#!/usr/bin/env python3
+"""Same String - Perl Weekly Challenge 239, Task 1."""
 
-from typing import List
+from __future__ import annotations
 
-def same_string(arr1: List[str], arr2: List[str]) -> bool:
-    """
-    Given two arrays of strings, check if the word created by concatenating the array elements is the same.
-    """
+import unittest
 
+
+def same_string(arr1: list[str], arr2: list[str]) -> bool:
+    """Return True if concatenating arr1 equals concatenating arr2."""
     return "".join(arr1) == "".join(arr2)
 
-# Test the function
-assert same_string(["ab", "c"], ["a", "bc"]) == True
-assert same_string(["ab", "c"], ["ac", "b"]) == False
-assert same_string(["ab", "cd", "e"], ["abcde"]) == True
 
-print("All tests passed.")
+class TestSameString(unittest.TestCase):
+    """Unit tests for the same_string function."""
 
+    def test_cases(self) -> None:
+        """Verify all challenge examples."""
+        cases: list[tuple[list[str], list[str], bool]] = [
+            (["ab", "c"], ["a", "bc"], True),
+            (["ab", "c"], ["ac", "b"], False),
+            (["ab", "cd", "e"], ["abcde"], True),
+        ]
+        for arr1, arr2, expected in cases:
+            with self.subTest(arr1=arr1, arr2=arr2):
+                self.assertEqual(same_string(arr1, arr2), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

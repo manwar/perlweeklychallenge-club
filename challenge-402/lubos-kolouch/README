@@ -1,13 +1,14 @@
-# The Weekly Challenge 401 - Lubos Kolouch
+# The Weekly Challenge 402 - Lubos Kolouch
 
-Solutions for Task 1 (Fractional Addition Substraction) and Task 2 (Reconstruct Digits) in Perl and Python.
+Solutions for Task 1 (Letters Only Hex) and Task 2 (Circular String Rotations) in Perl and Python.
 
-## Task 1: Fractional Addition Substraction
-- Parse signed fractions from the expression string and accumulate their sum.
-- Reduce the numerator and denominator at each step using the greatest common divisor (`gcd`).
-- Return the reduced fraction formatted as `num/den` (with `0/1` for zero).
+## Task 1: Letters Only Hex
+- Convert the decimal integer string to uppercase hexadecimal.
+- Replace digit `0` with `O` and `1` with `I`.
+- Verify that every character belongs to `{A, B, C, D, E, F, I, O}`.
+- If valid, return the transformed string; otherwise, return `""`.
 
-## Task 2: Reconstruct Digits
-- Count character frequencies in the scrambled input string.
-- Deduce the exact count of each digit `0`–`9` using unique identifying letters (`z`, `w`, `u`, `x`, `g`, then `o`, `h`, `f`, `s`, `i`).
-- Concatenate the digits in ascending order in $O(N)$ time and $O(1)$ extra space.
+## Task 2: Circular String Rotations
+- Given a string and a list of operations `[direction, amount]`, where `0` is left shift and `1` is right shift.
+- Calculate the net rotation amount modulo the string length.
+- Slice and return the rotated string in $O(N)$ time.
