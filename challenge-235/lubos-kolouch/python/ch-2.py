@@ -1,31 +1,43 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
+"""Duplicate Zeros - Perl Weekly Challenge 235, Task 2."""
 
-from typing import List
+from __future__ import annotations
+
+import unittest
 
 
-def duplicate_zeros(ints: List[int]) -> List[int]:
-    """
-    Duplicate each occurrence of ZERO in the given array and shift the remaining to the right,
-    ensuring the size of the array remains the same.
-    """
-    zeros = ints.count(0)
+def duplicate_zeros(ints: list[int]) -> list[int]:
+    """Duplicate each zero in the list and shift remaining elements right."""
+    arr = list(ints)
+    zeros = arr.count(0)
 
-    i = len(ints) - 1
-    while zeros > 0:
-        if i + zeros < len(ints):
-            ints[i + zeros] = ints[i]
-        if ints[i] == 0:
+    i = len(arr) - 1
+    while i >= 0 and zeros > 0:
+        if i + zeros < len(arr):
+            arr[i + zeros] = arr[i]
+        if arr[i] == 0:
             zeros -= 1
-            if i + zeros < len(ints):
-                ints[i + zeros] = 0
+            if i + zeros < len(arr):
+                arr[i + zeros] = 0
         i -= 1
 
-    return ints
+    return arr
 
 
-# Test cases
-# Expected: [1, 0, 0, 2, 3, 0, 0, 4]
-print(duplicate_zeros([1, 0, 2, 3, 0, 4, 5, 0]))
-print(duplicate_zeros([1, 2, 3]))  # Expected: [1, 2, 3]
-print(duplicate_zeros([0, 3, 0, 4, 5]))  # Expected: [0, 0, 3, 0, 0]
+class TestDuplicateZeros(unittest.TestCase):
+    """Unit tests for the duplicate_zeros function."""
+
+    def test_examples(self) -> None:
+        """Verify all challenge examples."""
+        cases: list[tuple[list[int], list[int]]] = [
+            ([1, 0, 2, 3, 0, 4, 5, 0], [1, 0, 0, 2, 3, 0, 0, 4]),
+            ([1, 2, 3], [1, 2, 3]),
+            ([0, 3, 0, 4, 5], [0, 0, 3, 0, 0]),
+        ]
+        for ints, expected in cases:
+            with self.subTest(ints=ints):
+                self.assertEqual(duplicate_zeros(ints), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
