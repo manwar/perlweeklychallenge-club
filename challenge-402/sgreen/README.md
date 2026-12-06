@@ -1,3 +1,3 @@
-# The Weekly Challenge 401
+# The Weekly Challenge 402
 
-Blog: [Mixed fractions](https://dev.to/simongreennet/weekly-challenge-mixed-fractions-5cgk)
+Blog: [Rotating the hex](https://dev.to/simongreennet/weekly-challenge-rotating-the-hex-2f67)
