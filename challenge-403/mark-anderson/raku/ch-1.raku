@@ -8,8 +8,7 @@ sub odd-letters($int)
         .comb
         .Bag
         .grep(*.value % 2)
-        .Map
-        .keys
+        .Bag
         .elems
 }
 
