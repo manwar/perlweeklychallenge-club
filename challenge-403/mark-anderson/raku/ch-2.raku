@@ -30,11 +30,17 @@ sub balanced-number-v3($num)
     %h<0>.sum == %h<1>.sum
 }
 
+sub balanced-number-v4($num)
+{
+    my $ops = flat <- +> xx *;
+    0 == EVAL roundrobin $num.comb, $ops.head($num.chars-1)
+}
+
 ### Tests ###
 
 my %json = from-json "../../examples/json/ch-2.json".IO.slurp;
 
-for &balanced-number, &balanced-number-v2, &balanced-number-v3
+for &balanced-number, &balanced-number-v2, &balanced-number-v3, &balanced-number-v4
 {
     for %json<examples>.flat -> $example
     {
