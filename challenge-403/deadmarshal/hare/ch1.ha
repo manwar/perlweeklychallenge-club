@@ -2,57 +2,39 @@ use fmt;
 use strconv;
 use strings;
 
-fn letters_only_hex(s:str) str = {
-  let m = match(strconv::stoi(s)) {
-    case let n:int => yield n;
-    case => return strings::dup("")!;
+fn count_letters(s:str) (u64 | nomem) = {
+  let h:[255]u8 = [0...];
+  let v = 0u64,count = 0u64;
+  let chars:[]u8 = strings::toutf8(s);
+  for(let i = 0z; i < len(chars); i += 1) {
+    const c = chars[i] - '0';
+    if(h[c] != 0) {h[c] = h[c]+1;}
+    else h[c] = 1;
   };
-
-  if(m < 0) {
-    return strings::dup("")!;
+  for(let i = 0z; i < len(h); i += 1) {
+    if(h[i] % 2 != 0) count += 1;
   };
-
-  let buf:[16]u8 = [0...];
-  let i = len(buf);
-  for(true) {
-    const d = m % 16;
-    m /= 16;
-    i -= 1;
-    buf[i] = switch(d) {
-      case 0 => yield 'O':u8;
-      case 1 => yield 'I':u8;
-      case 10,11,12,13,14,15 =>
-        yield ('A':u8) + (d - 10):u8;
-      case =>
-        return strings::dup("")!;
-    };
-    if(m == 0) break;
-  };
-  return strings::dup(strings::fromutf8_unsafe(buf[i..]))!;
+  return count;
 };
 
-type testcase = struct {
-  input:str,
-  expected:str,
+fn odd_letters(n:u64) (u64 | nomem) = {
+  const h:[10]str = ["zero","one","two","three","four",
+    "five","six","seven","eight","nine"];
+  const s:[]u8 = strings::toutf8(strconv::u64tos(n));
+  let concat = "";
+  defer free(concat);
+  for(let i = 0z; i < len(s); i += 1) {
+    concat = strings::concat(concat,h[s[i] - '0'])!;
+  };
+  return count_letters(concat)!;
 };
 
 @test
-fn letters_only_hex_test() void = {
-  const cases = [
-    testcase{input="16",expected="IO"},
-    testcase{input="10",expected="A"},
-    testcase{input="2748",expected="ABC"},
-    testcase{input="4098",expected=""}
-  ];
-  for(let c .. cases) {
-    const got = letters_only_hex(c.input);
-    const ok = got == c.expected;
-    if(!ok) {
-      fmt::errorfln("FAIL: input={} got={} expected={}",
-      c.input,got,c.expected)!;
-    };
-    free(got);
-    assert(ok,"letters_only_hex returned an unexpected result.");
-  };
+fn odd_letters_test() void = {
+  assert(odd_letters(5) == 4);
+  assert(odd_letters(33) == 0);
+  assert(odd_letters(12) == 4);
+  assert(odd_letters(204) == 7);
+  assert(odd_letters(123) == 5);  
 };
 
