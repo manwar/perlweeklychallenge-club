@@ -1,36 +1,32 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
+"""Similar Words - Perl Weekly Challenge 233, Task 1."""
+
+from __future__ import annotations
 
 from collections import Counter
-from typing import List
+import unittest
 
 
-def similar_words(words: List[str]) -> int:
-    """
-    Calculate the total count of similar words in the given list of words.
-
-    A word is considered similar to another if they have the exact same set of characters.
-
-    Parameters:
-    - words (List[str]): A list of words to be checked.
-
-    Returns:
-    - int: The total count of similar words.
-    """
-
-    # Convert words into a set of unique characters
-    unique_sets = [frozenset(word) for word in words]
-
-    # Count occurrences of each unique set
-    set_counts = Counter(unique_sets)
-
-    # Calculate total count of similar words
-    count = sum(v * (v - 1) // 2 for v in set_counts.values())
-
-    return count
+def similar_words(words: list[str]) -> int:
+    """Count pairs of words that consist of the exact same set of characters."""
+    set_counts = Counter(frozenset(word) for word in words)
+    return sum(v * (v - 1) // 2 for v in set_counts.values())
 
 
-# Test the solution
-assert similar_words(["aba", "aabb", "abcd", "bac", "aabc"]) == 2
-assert similar_words(["aabb", "ab", "ba"]) == 3
-assert similar_words(["nba", "cba", "dba"]) == 0
+class TestSimilarWords(unittest.TestCase):
+    """Unit tests for the similar_words function."""
+
+    def test_examples(self) -> None:
+        """Verify all challenge examples."""
+        cases: list[tuple[list[str], int]] = [
+            (["aba", "aabb", "abcd", "bac", "aabc"], 2),
+            (["aabb", "ab", "ba"], 3),
+            (["nba", "cba", "dba"], 0),
+        ]
+        for words, expected in cases:
+            with self.subTest(words=words):
+                self.assertEqual(similar_words(words), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()

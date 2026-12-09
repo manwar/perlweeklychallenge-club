@@ -1,38 +1,32 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
+"""Frequency Sort - Perl Weekly Challenge 233, Task 2."""
 
-from typing import List
+from __future__ import annotations
+
 from collections import Counter
+import unittest
 
 
-def frequency_sort_python(ints: List[int]) -> List[int]:
-    """
-    Sort the integers in increasing order based on frequency. If multiple values 
-    have the same frequency then sort them in decreasing order.
-
-    Parameters:
-    - ints (List[int]): List of integers to be sorted.
-
-    Returns:
-    - List[int]: List of integers sorted based on frequency.
-    """
-
-    # Count frequencies
+def frequency_sort(ints: list[int]) -> list[int]:
+    """Sort integers by ascending frequency, breaking ties by descending value."""
     frequency = Counter(ints)
-
-    # Custom sort
-    sorted_ints = sorted(ints, key=lambda x: (frequency[x], -x))
-
-    return sorted_ints
+    return sorted(ints, key=lambda x: (frequency[x], -x))
 
 
-# Testing the Python solution
-test_cases = [
-    ([1, 1, 2, 2, 2, 3], [3, 1, 1, 2, 2, 2]),
-    ([2, 3, 1, 3, 2], [1, 3, 3, 2, 2]),
-    ([-1, 1, -6, 4, 5, -6, 1, 4, 1], [5, -1, 4, 4, -6, -6, 1, 1, 1])
-]
+class TestFrequencySort(unittest.TestCase):
+    """Unit tests for the frequency_sort function."""
 
-results_python = [(test, frequency_sort_python(test))
-                  for test, expected in test_cases]
-print(results_python)
+    def test_examples(self) -> None:
+        """Verify all challenge examples."""
+        cases: list[tuple[list[int], list[int]]] = [
+            ([1, 1, 2, 2, 2, 3], [3, 1, 1, 2, 2, 2]),
+            ([2, 3, 1, 3, 2], [1, 3, 3, 2, 2]),
+            ([-1, 1, -6, 4, 5, -6, 1, 4, 1], [5, -1, 4, 4, -6, -6, 1, 1, 1]),
+        ]
+        for ints, expected in cases:
+            with self.subTest(ints=ints):
+                self.assertEqual(frequency_sort(ints), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
