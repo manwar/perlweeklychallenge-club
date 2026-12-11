@@ -51,7 +51,7 @@ Output is to STDOUT and will be each input followed by the corresponding output.
       0==$_%2 and $se += $digits[$_]
                or $so += $digits[$_]
       for 0..$#digits;
-      $se == $so
+      $se == $so;
    }
 
 # ────────────────────────────────────────────────────────────────────────────────────────────────────────────
