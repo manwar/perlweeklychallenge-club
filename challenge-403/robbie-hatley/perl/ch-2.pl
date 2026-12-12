@@ -48,8 +48,8 @@ Output is to STDOUT and will be each input followed by the corresponding output.
       my $se = 0;
       my $so = 0;
       my @digits = split //, $s;
-      0==$_%2 and $se += $digits[$_]
-               or $so += $digits[$_]
+      0 == $_ % 2 ? ($se += $digits[$_])
+                  : ($so += $digits[$_])
       for 0..$#digits;
       $se == $so;
    }
