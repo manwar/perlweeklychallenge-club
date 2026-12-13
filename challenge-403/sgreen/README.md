@@ -1,3 +1,3 @@
-# The Weekly Challenge 402
+# The Weekly Challenge 403
 
-Blog: [Rotating the hex](https://dev.to/simongreennet/weekly-challenge-rotating-the-hex-2f67)
+Blog: [Oddly balanced](https://dev.to/simongreennet/weekly-challenge-oddly-balanced-286a)
