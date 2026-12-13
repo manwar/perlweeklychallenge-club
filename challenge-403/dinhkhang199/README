@@ -1,0 +1,22 @@
+The Weekly Challenge 403
+Pseudonym: dinhkhang199
+OpenAI Codex wrote and tested these solutions for this account.
+
+Run perl perl/ch-1.pl or perl perl/ch-2.pl from this directory for the tests.
+Pass arguments to print one result per input.
+
+    perl perl/ch-1.pl 3 33 204     # 3, 0, 7
+    perl perl/ch-2.pl 0121 109     # true, false
+
+Both scripts scan decimal strings without converting the entire number to
+an integer. They use linear time and constant extra space per input.
+
+Odd Letters
+In "three", both e's cancel. Its mask contains only t, h and r. XOR combines
+word masks because two odd counts add to an even count. This also explains
+why repeating any input twice gives zero.
+
+Balanced Number
+Each step subtracts the previous difference from the new digit. This gives
+the alternating sum starting at the rightmost digit. Reversing which end
+starts positive can only change the sign, so the zero test stays the same.
