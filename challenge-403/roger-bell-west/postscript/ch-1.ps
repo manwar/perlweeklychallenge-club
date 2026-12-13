@@ -1,0 +1,176 @@
+%!PS
+
+% begin included library code
+% see https://codeberg.org/Firedrake/postscript-libraries/
+/test {
+    /test.count test.count 1 add def
+    {
+        /test.pass test.pass 1 add def
+    } {
+        ( ) print
+        test.count (....) cvs print
+        (-fail) print
+    } ifelse
+    count /test.stack2 exch def
+    test.stack test.stack2 ne {
+        print
+        (Warning: stack deviation ) print
+        test.stack2 test.stack sub print
+        (\r\n) print
+    } if
+} bind def
+
+/set.union {
+    1 dict begin
+    /s 0 dict def
+    2 {
+        s copy /s exch def
+    } repeat
+    s
+    end
+} bind def
+
+/values { % dict -> array of dict values
+    [ exch
+      {
+          exch pop
+      } forall
+    ]
+} bind def
+
+/keys { % dict -> array of dict keys
+    [ exch
+      {
+          pop
+      } forall
+    ]
+} bind def
+
+/filter { % array proc(bool) -> array
+    1 dict begin
+    /p exch def
+    [ exch
+      {
+          dup p not
+          {
+              pop
+          } if
+      } forall
+    ]
+    end
+} bind def
+
+/counter.add {
+    0 dict begin
+    /a exch def
+    /b exch def
+    <<
+        a keys toset b keys toset set.union keys {
+            /k exch def
+            k
+            a k known {
+                a k get
+                b k known {
+                    b k get add
+                } if
+            } {
+                b k get
+            } ifelse
+        } forall
+    >>
+    end
+} bind def
+
+/s2a {
+    [ exch { } forall ]
+} bind def
+
+/test.end {
+    ( ) print
+    test.count 0 gt {
+        (Passed ) print
+        test.pass (...) cvs print
+        (/) print
+        test.count (...) cvs print
+        ( \() print
+        test.pass 100 mul test.count idiv (...) cvs print
+        (%\)) print
+        (\r\n) print
+    } if
+} bind def
+
+/tocounter {
+    2 dict begin
+    /c 0 dict def
+    {
+        /n exch def
+        c n 2 copy 0 dget 1 add put
+    } forall
+    c
+    end
+} bind def
+
+/dget {
+    3 1 roll
+    2 copy
+    known {
+        get exch pop
+    } {
+        pop pop
+    } ifelse
+} bind def
+
+/toset { % array -> dict of (value, true)
+    << exch
+       {
+           true
+       } forall
+    >>
+} bind def
+
+/test.start {
+    print (:) print
+    /test.pass 0 def
+    /test.count 0 def
+    count /test.stack exch def
+} bind def
+
+
+% end included library code
+
+/oddletters {
+    0 dict begin
+    /a exch def
+    /digits [
+       (zero)
+       (one)
+       (two)
+       (three)
+       (four)
+       (five)
+       (six)
+       (seven)
+       (eight)
+       (nine)
+    ] def
+    /c 0 dict def
+    {
+        digits a 10 mod get s2a tocounter
+        c counter.add
+        /c exch def
+        /a a 10 idiv def
+        a 0 eq {
+            exit
+        } if
+    } loop
+    c values { 2 mod 0 ne } filter length
+    end
+} bind def
+
+(oddletters) test.start
+5 oddletters 4 eq test
+33 oddletters 0 eq test
+12 oddletters 4 eq test
+204 oddletters 7 eq test
+123 oddletters 5 eq test
+test.end

@@ -1,31 +1,33 @@
-#!/usr/bin/env python
-# -*- coding: utf-8 -*-
+#!/usr/bin/env python3
+"""Unequal Triplets - Perl Weekly Challenge 234, Task 2."""
 
-from itertools import combinations
+from __future__ import annotations
+
 from collections import Counter
-from typing import List
+from itertools import combinations
+import unittest
 
 
-def unequal_triplets(ints: List[int]) -> int:
-    """
-    Returns the number of unequal triplets from the given list of integers.
-    """
-    # Count the frequency of each number
+def unequal_triplets(ints: list[int]) -> int:
+    """Return the number of pairwise unequal triplets in the given list."""
     freq = Counter(ints)
-
-    count = 0
-    # Generate all possible combinations of 3 distinct numbers
-    for combo in combinations(freq.keys(), 3):
-        # Calculate the number of triplets possible for each combination
-        product = 1
-        for num in combo:
-            product *= freq[num]
-        count += product
-
-    return count
+    return sum(freq[a] * freq[b] * freq[c] for a, b, c in combinations(freq.keys(), 3))
 
 
-# Testing the Python solution
-print(unequal_triplets([4, 4, 2, 4, 3]))  # Output: 3
-print(unequal_triplets([1, 1, 1, 1, 1]))  # Output: 0
-print(unequal_triplets([4, 7, 1, 10, 7, 4, 1, 1]))  # Output: 28
+class TestUnequalTriplets(unittest.TestCase):
+    """Unit tests for the unequal_triplets function."""
+
+    def test_examples(self) -> None:
+        """Verify all challenge examples."""
+        cases: list[tuple[list[int], int]] = [
+            ([4, 4, 2, 4, 3], 3),
+            ([1, 1, 1, 1, 1], 0),
+            ([4, 7, 1, 10, 7, 4, 1, 1], 28),
+        ]
+        for ints, expected in cases:
+            with self.subTest(ints=ints):
+                self.assertEqual(unequal_triplets(ints), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
