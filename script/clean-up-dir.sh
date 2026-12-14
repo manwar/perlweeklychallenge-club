@@ -1,3 +1,6 @@
+find . -name "*.jai" -delete
+find . -name "*.ha" -delete
+find . -name "*.cm" -delete
 find . -name "*.mac" -delete
 find . -name "*.R" -delete
 find . -name "*.pk" -delete
