@@ -1,11 +1,11 @@
-# The Weekly Challenge 403 - Lubos Kolouch
+# The Weekly Challenge 404 - Lubos Kolouch
 
-Solutions for Task 1 (Odd Letters) and Task 2 (Balanced Number) in Perl and Python.
+Solutions for Task 1 (Vowel Extractor) and Task 2 (Total Distance) in Perl and Python.
 
-## Task 1: Odd Letters
-- Convert each digit to its English word, then count letters with odd frequency.
-- Toggle each letter's parity while visiting the words, in O(L) time.
+## Task 1: Vowel Extractor
+- Filter out every lowercase vowel (`a, e, i, o, u`) from the input string.
+- Preserve the relative order of all remaining characters, returning `""` if none remain.
 
-## Task 2: Balanced Number
-- Compare sums at even and odd zero-based digit indices.
-- Scan the input once in O(N) time and O(1) extra space.
+## Task 2: Total Distance
+- Map each character of `'qwertyuiopasdfghjklzxcvbnm'` to its 0-based index.
+- Starting at index `0`, accumulate `|current_pos - next_pos|` for each character in the input string.
