@@ -1,5 +1,4 @@
->007p017p>~:1+!#@_:55+-!#v_027p>:27g4g-#v_27g17g`#v_v
-^                ,+55.g70<     ^p72+1g72<
-         ^                   p71g72p70+g70-<g72g71  <
-                                           ^g71g72<
-qwertyuiopasdfghjklzxcvbnm
+>006p016p>~:1+!#@_:55+-!#v_026p>:26g3g-#v_26g16g`#v_v
+^                ,+55.g60<     ^p62+1g62<
+         ^                   p61g62p60+g60-<g62g61  <
+qwertyuiopasdfghjklzxcvbnm                 ^g61g62<
