@@ -3,9 +3,23 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 1: Rearrange Binary String
-# Simultaneously replace all "01" with "10" until no "01" exists.
-# Return the total number of steps taken.
+=pod
+
+=head1 NAME
+
+ch-1.pl - Rearrange Binary String
+
+=head1 SYNOPSIS
+
+  perl ch-1.pl 00011
+  perl ch-1.pl   # runs the embedded tests
+
+=head1 DESCRIPTION
+
+Simultaneously replace all occurrences of "01" with "10" until no "01" exists,
+and return the total number of steps taken.
+
+=cut
 
 sub rearrange_binary_string ($str) {
     my $steps = 0;
