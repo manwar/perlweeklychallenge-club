@@ -69,18 +69,23 @@ class TestAtomsCount(unittest.TestCase):
     """Test cases for count_atoms."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(count_atoms("((N2O)3(H2O)2)2"), "H8N12O10")
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(count_atoms("Mg3(PO4)2"), "Mg3O8P2")
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(count_atoms("(((H)2)3)4"), "H24")
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(count_atoms("NaCl3(O2(S10)2)2Mg"), "Cl3MgNaO4S40")
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(count_atoms("Z2Y3(X2W)2"), "W2X4Y3Z2")
 
 
