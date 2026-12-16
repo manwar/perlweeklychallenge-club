@@ -43,18 +43,23 @@ class TestDecodeString(unittest.TestCase):
     """Test cases for decode_string."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(decode_string("2[3[a]]"), "aaaaaa")
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(decode_string("10[a]"), "aaaaaaaaaa")
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(decode_string("a2[b]c3[d]e"), "abbcddde")
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(decode_string("2[a2[b]c]"), "abbcabbc")
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(decode_string("1[a]2[b3[c]]"), "abcccbccc")
 
 
