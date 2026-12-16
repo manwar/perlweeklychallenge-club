@@ -40,20 +40,25 @@ class TestNestedBoxes(unittest.TestCase):
     """Test cases for max_nested_boxes."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(max_nested_boxes([[1, 3], [3, 5], [6, 8], [2, 4]]), 4)
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(max_nested_boxes([[4, 5], [4, 6], [6, 7], [2, 3], [4, 3]]), 3)
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(max_nested_boxes([[5, 5], [5, 5], [5, 5]]), 1)
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(
             max_nested_boxes([[2, 100], [3, 200], [4, 300], [5, 50], [5, 400]]), 4
         )
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(
             max_nested_boxes([[10, 20], [15, 10], [20, 30], [12, 18], [16, 25]]), 3
         )

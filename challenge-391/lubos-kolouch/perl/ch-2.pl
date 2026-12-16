@@ -2,11 +2,23 @@
 use v5.38;
 use warnings;
 use experimental 'signatures';
-use List::Util qw(max);
 
-# Task 2: Nested Boxes
-# Determine the maximum number of boxes that can fit inside each other in a single stack.
-# For box A to fit inside box B: A[0] < B[0] and A[1] < B[1].
+=pod
+
+=head1 NAME
+
+ch-2.pl - Nested Boxes
+
+=head1 SYNOPSIS
+
+  perl ch-2.pl   # runs the embedded tests
+
+=head1 DESCRIPTION
+
+Determine the maximum number of boxes that can fit inside each other in a
+single stack. For box A to fit inside box B: A[0] < B[0] and A[1] < B[1].
+
+=cut
 
 sub max_nested_boxes (@boxes) {
     return 0 if !@boxes;
