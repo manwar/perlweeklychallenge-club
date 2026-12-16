@@ -3,8 +3,21 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 1: Median of Arrays
-# Merge two sorted arrays and return the median as a float.
+=pod
+
+=head1 NAME
+
+ch-1.pl - Median of Arrays
+
+=head1 SYNOPSIS
+
+  perl ch-1.pl   # runs the embedded tests
+
+=head1 DESCRIPTION
+
+Merge two sorted arrays and return the median as a float.
+
+=cut
 
 sub find_median_sorted_arrays ( $arr1, $arr2 ) {
     my @merged;

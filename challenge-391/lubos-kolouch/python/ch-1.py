@@ -48,18 +48,23 @@ class TestMedianSortedArrays(unittest.TestCase):
     """Test cases for find_median_sorted_arrays."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(find_median_sorted_arrays([2], [4]), 3.0)
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(find_median_sorted_arrays([1, 2, 3], [7, 8, 9, 10]), 7.0)
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(find_median_sorted_arrays([], [10, 20, 30, 40]), 25.0)
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(find_median_sorted_arrays([100], [1, 2, 3, 4, 5, 6, 7]), 4.5)
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(find_median_sorted_arrays([1, 2, 2], [2, 2, 3]), 2.0)
 
 
