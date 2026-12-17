@@ -3,9 +3,21 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 2: ZigZag Subarray
-# Find the length of the longest contiguous subarray where the numbers
-# alternate between strictly increasing and strictly decreasing.
+=head1 NAME
+
+ch-2.pl - ZigZag Subarray
+
+=head1 SYNOPSIS
+
+    perl ch-2.pl
+
+=head1 DESCRIPTION
+
+Find the length of the longest contiguous subarray where the numbers
+alternate between strictly increasing and strictly decreasing. Running the
+script with no arguments executes the embedded tests.
+
+=cut
 
 sub longest_zigzag_subarray (@nums) {
     my $n = scalar @nums;

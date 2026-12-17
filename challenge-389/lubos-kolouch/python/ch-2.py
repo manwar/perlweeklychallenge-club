@@ -55,27 +55,35 @@ class TestLongestZigzagSubarray(unittest.TestCase):
     """Test cases for longest_zigzag_subarray."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(longest_zigzag_subarray([9, 4, 2, 10, 7, 8, 8, 1, 9]), 5)
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(longest_zigzag_subarray([1, 7, 4, 9, 2, 5]), 6)
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(longest_zigzag_subarray([1, 2, 3, 4, 5]), 2)
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(longest_zigzag_subarray([4, 4, 4]), 1)
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(longest_zigzag_subarray([10, 20, 15, 12, 18]), 3)
 
     def test_single_element(self) -> None:
+        """Verify a single-element array."""
         self.assertEqual(longest_zigzag_subarray([5]), 1)
 
     def test_empty_array(self) -> None:
+        """Verify an empty array."""
         self.assertEqual(longest_zigzag_subarray([]), 0)
 
     def test_two_equal(self) -> None:
+        """Verify two equal elements."""
         self.assertEqual(longest_zigzag_subarray([5, 5]), 1)
 
 

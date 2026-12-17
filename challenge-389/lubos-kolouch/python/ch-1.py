@@ -25,6 +25,7 @@ class TestReorderNotes(unittest.TestCase):
     """Test cases for reorder_notes."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(
             reorder_notes(
                 ["Bach", ["C", "D", "E", "F#", "G", "A", "B"], [7, 1, 6, 2, 5, 3, 4]]
@@ -33,12 +34,14 @@ class TestReorderNotes(unittest.TestCase):
         )
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(
             reorder_notes(["Beethoven", ["C", "D", "F#", "G", "Ab"], [1, 3, 5, 2, 4]]),
             "BEETHOVEN => C G D Ab F#",
         )
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(
             reorder_notes(
                 [
@@ -51,6 +54,7 @@ class TestReorderNotes(unittest.TestCase):
         )
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(
             reorder_notes(
                 [
@@ -63,6 +67,7 @@ class TestReorderNotes(unittest.TestCase):
         )
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(
             reorder_notes(["Berg", ["C#"], [1]]),
             "BERG => C#",
