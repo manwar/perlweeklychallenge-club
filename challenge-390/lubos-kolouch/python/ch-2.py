@@ -37,24 +37,31 @@ class TestSmallestString(unittest.TestCase):
     """Test cases for smallest_string."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(smallest_string("dbca", 1), "adbc")
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(smallest_string("geeks", 2), "eegks")
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(smallest_string("cbaed", 3), "abcde")
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(smallest_string("fedcba", 4), "abcdef")
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(smallest_string("perl", 1), "erlp")
 
     def test_example_6(self) -> None:
+        """Verify Example 6."""
         self.assertEqual(smallest_string("oloolooo", 1), "looloooo")
 
     def test_example_7(self) -> None:
+        """Verify Example 7."""
         self.assertEqual(smallest_string("oloooolo", 1), "looloooo")
 
 

@@ -3,9 +3,24 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 2: Smallest String
-# Given string $s and integer $k > 0, repeatedly choose one of the first $k
-# letters and append it to the end until lexicographically smallest.
+=pod
+
+=head1 NAME
+
+ch-2.pl - Smallest String
+
+=head1 SYNOPSIS
+
+  perl ch-2.pl   # runs the embedded tests
+  perl ch-2.pl dbca 1
+
+=head1 DESCRIPTION
+
+Given a string C<$s> and an integer C<$k E<gt> 0>, repeatedly choose one of
+the first C<$k> letters and append it to the end of the string. Return the
+lexicographically smallest string that can be obtained this way.
+
+=cut
 
 sub smallest_string ( $s, $k ) {
     my $len = length($s);
