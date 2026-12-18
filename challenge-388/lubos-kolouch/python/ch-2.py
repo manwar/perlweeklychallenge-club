@@ -37,21 +37,27 @@ class TestSecretSanta(unittest.TestCase):
     """Test cases for secret_santa."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(secret_santa(1), 0)
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(secret_santa(2), 1)
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(secret_santa(3), 2)
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(secret_santa(4), 9)
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(secret_santa(5), 44)
 
     def test_n_6(self) -> None:
+        """Verify the case n = 6."""
         self.assertEqual(secret_santa(6), 265)
 
 

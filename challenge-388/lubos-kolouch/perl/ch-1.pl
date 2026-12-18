@@ -3,9 +3,21 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 1: Dyck Word
-# Generate all valid Dyck words of length 2*$n consisting of 'U' and 'D'
-# sorted in lexicographical order.
+=head1 NAME
+
+ch-1.pl - Dyck Word
+
+=head1 SYNOPSIS
+
+    perl ch-1.pl
+
+=head1 DESCRIPTION
+
+Generate all valid Dyck words of length 2*$n consisting of 'U' and 'D',
+sorted in lexicographical order. Running the script with no arguments
+executes the embedded tests.
+
+=cut
 
 sub dyck_words ($n) {
     return [''] if $n == 0;
