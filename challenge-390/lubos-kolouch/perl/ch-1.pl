@@ -3,9 +3,24 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 1: Decode String
-# The encoding rule is: K[encoded_string], where the encoded_string inside
-# the square brackets is repeated exactly K > 0 times.
+=pod
+
+=head1 NAME
+
+ch-1.pl - Decode String
+
+=head1 SYNOPSIS
+
+  perl ch-1.pl   # runs the embedded tests
+  perl ch-1.pl '2[3[a]]'
+
+=head1 DESCRIPTION
+
+Decode a string encoded as C<K[encoded_string]>, where the encoded string
+inside the square brackets is repeated exactly C<K> times (C<K E<gt> 0>).
+Encodings may be nested.
+
+=cut
 
 sub decode_string ($str) {
     my @count_stack;

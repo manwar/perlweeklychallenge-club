@@ -3,10 +3,23 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 2: Atoms Count
-# Given a chemical formula with nested parentheses and multipliers,
-# count each atom and return the result sorted alphabetically,
-# omitting multiplier 1.
+=pod
+
+=head1 NAME
+
+ch-2.pl - Atoms Count
+
+=head1 SYNOPSIS
+
+  perl ch-2.pl 'Mg3(PO4)2'
+  perl ch-2.pl   # runs the embedded tests
+
+=head1 DESCRIPTION
+
+Given a chemical formula with nested parentheses and multipliers, count each
+atom and return the result sorted alphabetically, omitting multiplier 1.
+
+=cut
 
 sub count_atoms ($formula) {
     my @stack = ( {} );

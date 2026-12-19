@@ -40,21 +40,26 @@ class TestDyckWords(unittest.TestCase):
     """Test cases for dyck_words."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(dyck_words(1), ["UD"])
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(dyck_words(2), ["UDUD", "UUDD"])
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(
             dyck_words(3),
             ["UDUDUD", "UDUUDD", "UUDDUD", "UUDUDD", "UUUDDD"],
         )
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(dyck_words(0), [""])
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(
             dyck_words(4),
             [

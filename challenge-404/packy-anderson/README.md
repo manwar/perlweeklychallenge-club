@@ -21,4 +21,4 @@
 * [Task 2](elixir/ch-2.exs)
 
 ## Blog Post
-[Perl Weekly Challenge: And you could have a change of heart...](https://packy.dardan.com/b/16W)
+[Perl Weekly Challenge: 404 - Challenge Not Found](https://packy.dardan.com/b/17Q)

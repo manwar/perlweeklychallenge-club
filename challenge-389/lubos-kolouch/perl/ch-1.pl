@@ -3,9 +3,22 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 1: Reorder Notes
-# Reconstruct the melody by using each permutation value as the destination
-# position of the corresponding note without using explicit for, foreach, or while loops.
+=head1 NAME
+
+ch-1.pl - Reorder Notes
+
+=head1 SYNOPSIS
+
+    perl ch-1.pl
+
+=head1 DESCRIPTION
+
+Reconstruct the melody by using each permutation value as the destination
+position of the corresponding note, without using explicit for, foreach, or
+while loops. Running the script with no arguments executes the embedded
+tests.
+
+=cut
 
 sub reorder_notes ($melody) {
     my ( $composer, $notes, $perm ) = @$melody;

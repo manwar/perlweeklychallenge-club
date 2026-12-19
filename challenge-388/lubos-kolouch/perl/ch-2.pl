@@ -3,9 +3,21 @@ use v5.38;
 use warnings;
 use experimental 'signatures';
 
-# Task 2: Secret Santa
-# Return the total number of valid gift assignments where no employee
-# receives the gift they originally bought (derangements).
+=head1 NAME
+
+ch-2.pl - Secret Santa
+
+=head1 SYNOPSIS
+
+    perl ch-2.pl
+
+=head1 DESCRIPTION
+
+Return the total number of valid gift assignments where no employee
+receives the gift they originally bought (derangements). Running the
+script with no arguments executes the embedded tests.
+
+=cut
 
 sub secret_santa ($n) {
     return 0 if $n <= 1;

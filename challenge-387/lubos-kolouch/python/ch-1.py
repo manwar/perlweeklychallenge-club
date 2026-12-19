@@ -27,18 +27,23 @@ class TestRearrangeBinaryString(unittest.TestCase):
     """Test cases for rearrange_binary_string."""
 
     def test_example_1(self) -> None:
+        """Verify Example 1."""
         self.assertEqual(rearrange_binary_string("111000"), 0)
 
     def test_example_2(self) -> None:
+        """Verify Example 2."""
         self.assertEqual(rearrange_binary_string("00011"), 4)
 
     def test_example_3(self) -> None:
+        """Verify Example 3."""
         self.assertEqual(rearrange_binary_string("01011"), 3)
 
     def test_example_4(self) -> None:
+        """Verify Example 4."""
         self.assertEqual(rearrange_binary_string("010101"), 3)
 
     def test_example_5(self) -> None:
+        """Verify Example 5."""
         self.assertEqual(rearrange_binary_string("00001"), 4)
 
 
