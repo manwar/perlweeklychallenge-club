@@ -29,10 +29,10 @@ sub get(@args) {
     }
 
     return map {
-            my ($mailbox, $domain) = split /@/, $_;
-            { address => $_, mailbox => $mailbox, domain => $domain };
-        }
-        @addresses;
+        my ($mailbox, $domain) = split /@/, $_;
+        { address => $_, mailbox => $mailbox, domain => $domain };
+    }
+    @addresses;
 }
 
 sub sorted(@addresses) {
