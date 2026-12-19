@@ -4,6 +4,22 @@ use warnings;
 use experimental 'signatures';
 use Math::BigInt;
 
+=head1 NAME
+
+ch-2.pl - Rational Numbers
+
+=head1 SYNOPSIS
+
+    perl ch-2.pl
+
+=head1 DESCRIPTION
+
+Compare two rational numbers given as repeating decimal string
+representations. Running the script with no arguments executes the
+embedded tests.
+
+=cut
+
 sub parse_rational ($str) {
     my $integer_part  = '0';
     my $non_repeating = '';

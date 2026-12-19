@@ -45,7 +45,10 @@ def compare_rationals(rat1: str, rat2: str) -> int:
 
 
 class TestRationalNumbers(unittest.TestCase):
-    def test_examples(self):
+    """Tests for compare_rationals."""
+
+    def test_examples(self) -> None:
+        """Verify the examples."""
         self.assertEqual(compare_rationals("0.(12)", "0.(121)"), 0)
         self.assertEqual(compare_rationals("0.1(23)", "0.12(32)"), 1)
         self.assertEqual(compare_rationals("0.1(234)", "0.12(342)"), 1)
