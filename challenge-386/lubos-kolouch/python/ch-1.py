@@ -36,7 +36,10 @@ def reverse_base(num_str: str, base: int) -> int:
 
 
 class TestReverseBase(unittest.TestCase):
-    def test_examples(self):
+    """Tests for reverse_base."""
+
+    def test_examples(self) -> None:
+        """Verify the examples."""
         self.assertEqual(reverse_base("101010", 2), 42)
         self.assertEqual(reverse_base("EEADEE", 16), 15642094)
         self.assertEqual(reverse_base("755", 8), 493)

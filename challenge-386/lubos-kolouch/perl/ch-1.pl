@@ -4,6 +4,22 @@ use warnings;
 use experimental 'signatures';
 use Math::BigInt;
 
+=head1 NAME
+
+ch-1.pl - Reverse Base
+
+=head1 SYNOPSIS
+
+    perl ch-1.pl
+
+=head1 DESCRIPTION
+
+Convert a string representation of a number in base N (2 <= N <= 64) to a
+base 10 integer. Running the script with no arguments executes the
+embedded tests.
+
+=cut
+
 sub reverse_base ( $str, $base ) {
     die "Invalid base" if $base < 2 || $base > 64;
 
