@@ -1,222 +1,209 @@
-# Flipping Bits for Odds and Balances for Numbers
+# Totally Extracted
 
-**Challenge 403 solutions in Perl by Matthias Muth**
+**Challenge 404 solutions in Perl by Matthias Muth**
 
-## Task 1: Odd Letters
+## Task 1: Vowel Extractor
 
-> You are given a positive integer.<br/>
-> Write a script to convert each digit in the given integer into its equivalent lowercase English word (‘zero’ to ’nine’) and return count of letters that appear odd number of times.
+> You are given a string of lowercase English letters.<br/>
+> Write a script to filter out every vowel (a, e, i, o, u) while preserving the relative order of all remaining characters and return the resulting string, or an empty string if no non-vowel characters remain.
 >
 > **Example 1**
 >
 > ```text
-> Input: $int = 5
-> Output: 4
+> Input: $str = "algorithm"
+> Output: "lgrthm"
 >
-> Word: "five"
-> Each letter (f,i,v,e) appears once, 4 odds.
+> The vowels 'a' and 'o' are removed, leaving 'l', 'g', 'r', 't', 'h', 'm' in order.
 > ```
 >
 > **Example 2**
 >
 > ```text
-> Input: $int = 33
-> Output: 0
+> Input: $str = "uoiea"
+> Output: ""
 >
-> Word: "threethree"
-> t,t,r: 2 times
-> e: 4 times
->
-> None odd times.
+> Every character in the input is one of the five vowels, so all characters are dropped.
 > ```
 >
 > **Example 3**
 >
 > ```text
-> Input: $int = 12
-> Output: 4
->
-> Word: "onetwo"
-> o: 2 times
-> n,e,t,w: 1 time
->
-> 4 odds.
+> Input: $str = "rhythms"
+> Output: "rythms"
 > ```
 >
 > **Example 4**
 >
 > ```text
-> Input: $int = 204
-> Output: 7
->
-> Word: "twozerofour"
->
-> o: 3 times
-> r: 2 times
-> t,w,z,e,f,u: 1 time
+> Input: $str = "baaabaa"
+> Output: "bb"
 > ```
 >
 > **Example 5**
 >
 > ```text
-> Input: $int = 123
-> Output: 5
->
-> Word: "onetwothree"
->
-> o,t: 2 times
-> e: 3 times
-> n,w,h,r: 1 time
+> Input: $str = "z"
+> Output: "z"
 > ```
 
-My solution is based on maintaining an 'oddness bit' for every letter as I process word by word.
+I know. There is more than one way to do it.
 
-There are 26 letters, so I need 26 bits, one for each letter. 26 bits easily fit into any Perl integer, even on a 32-bit Perl installation.
+But would any Perl programmer *not* use regular expressions for this task?
 
-Each digit word (`"zero"`, `"one"`,  `"two"`, `"three"`, etc.) has an 'oddness signature': a bit mask consisting of 26 bits, one for each letter, indicating which letter appears an odd number of times. These are the oddness signatures of the digit words:
-
-```perl
-my @digit_odds = (
-   # abcdefghijklmnopqrstuvwxyz
-   0b00001000000000100100000001, # zero
-   0b00001000000001100000000000, # one
-   0b00000000000000100001001000, # two
-   0b00000001000000000101000000, # three
-   0b00000100000000100100100000, # four
-   0b00001100100000000000010000, # five
-   0b00000000100000000010000100, # six
-   0b00000000000001000010010000, # seven
-   0b00001011100000000001000000, # eight
-   0b00001000100000000000000000, # nine
-);
-```
-
-Note that each bit corresponding to a letter in the digit word is set, but letters that appear twice, such as the letter `"e"` in `"three"`, don't have their bit set because they appear an even number of times.
-
-The input value is an integer, consisting of digits. I don't even need to translate the digits into the real words (like `7 => "seven"`). It is enough to directly work with the oddness signature for any given digit, and this can be looked up directly by indexing into the `@digit_odds` array.
-
-All that is left to do is to 'flip' the oddness bits for each incoming digit in a result variable:
+This is the obvious solution that comes to mind first:
 
 ```perl
-    my $word_odds = 0;
-    $word_odds ^= $digit_odds[$_]
-        for split "", $int;
+    return $str =~ s/[aeiou]//gr;
 ```
 
-Then, for the result, we need to count the number of set bits. This, for example, is a solution that is easy to understand:
+But then again: There have to be other ways.
+And there is at least one that might be even more appropriate here:
 
 ```perl
-    scalar( sprintf( "%b", $word_odds ) =~ tr/1// )
+    return $str =~ tr/aeiou//dr;
 ```
 
-It transforms the `$word_odds` integer into its binary representation, then counts the `"1"` characters using the return value of the `tr` operator, which is a well-known Perl idiom for counting characters.
+The `tr///` operator, officially called *Transliteration Quote-Like Operator* in [perldoc](https://perldoc.perl.org/perlop#Transliteration-Quote-Like-Operators), actually is *not* a regular expression operator.
 
-The faster solution is this one, because it does not need to transform the integer into a binary string first:
+`s///` has to start up the regular expression engine for each call,
+which is not the case for `tr///`.
+My expectation thus was that that `tr///` would be faster than `s///`.
 
-```perl
-    unpack "%32b*", pack "N", $word_odds
+I ran a little benchmark, using a string of 2600 characters
+(`"abcdefghijklmnopqrstuvwxyz" x 100`)
+as the parameter for the two versions of the `vowel_extractor` function.
+This is the result:
+
+```text
+                       Rate  vowel_extractor_s vowel_extractor_tr
+vowel_extractor_s   39010/s                 --               -94%
+vowel_extractor_tr 637155/s              1533%                 --
 ```
 
-It puts 32 bits of the integer into a 4-byte sequence using `pack "N"`, then computes a 32-bit checksum using the `"%32b"` format for `unpack`. As there are at most 26 bits set, this effectively returns the number of bits set. A Perl idiom as well, maybe a bit less well known.
-
-This completes my solution, which does not do any string manipulation at all, but only pushes bits around:
+So no doubt, `tr///` is *much* faster than `s///`.<br/>And that makes this my complete solution for this task:
 
 ```perl
 use v5.36;
 
-my @digit_odds = (
-   # abcdefghijklmnopqrstuvwxyz
-   0b00001000000000100100000001, # zero
-   0b00001000000001100000000000, # one
-   0b00000000000000100001001000, # two
-   0b00000001000000000101000000, # three
-   0b00000100000000100100100000, # four
-   0b00001100100000000000010000, # five
-   0b00000000100000000010000100, # six
-   0b00000000000001000010010000, # seven
-   0b00001011100000000001000000, # eight
-   0b00001000100000000000000000, # nine
-   0b00001000000001000001000000, # ten
-);
-
-sub odd_letters( $int ) {
-    my $word_odds = 0;
-    $word_odds ^= $digit_odds[$_]
-        for split "", $int;
-    return unpack "%32b*", pack "N", $word_odds;    # Number of set bits.
+sub vowel_extractor( $str ) {
+    return $str =~ tr/aeiou//dr;
 }
 ```
 
-## Task 2: Balanced Number
+## Task 2: Total Distance
 
-> You are given a string containing only digits.<br/>
-> Write a script to find out if the given number is balanced. A string of digits is balanced if the sum of the digits at even indices is equal to the sum of digits at odd indices.
+> You are given a string of lowercase English letters.<br/>
+> Write a script to compute the total distance a single pointer travels from index 0 to type each character sequentially. At each step, the move cost is the absolute difference between the current position and the next character’s position, assuming the keyboard layout 'qwertyuiopasdfghjklzxcvbnm'.
 >
 > **Example 1**
 >
 > ```text
-> Input: $num = "11"
-> Output: true
+> Input: $str = "top"
+> Output: 9
 >
-> Odd: 1
-> Even: 1
+> 't' (index 4) = | 0 - 4 | = 4
+> 'o' (index 8) = | 4 - 8 | = 4
+> 'p' (index 9) = | 9 - 8 | = 1
+> Total distance = 4 + 5 + 1 = 9
 > ```
 >
 > **Example 2**
 >
 > ```text
-> Input: $num = "4202"
-> Output: true
+> Input: $str = "reed"
+> Output: 14
 >
-> Odd:  4,0 => 4 + 0 => 4
-> Even: 2,2 => 2 + 2 => 4
+> 'r' (index 3)  = | 0 - 3  | = 3
+> 'e' (index 2)  = | 3 - 2  | = 1
+> 'e' (index 2)  = | 2 - 2  | = 0
+> 'd' (index 12) = | 2 - 12 | = 10
+> Total distance = 3 + 1 + 0 + 10 = 14
 > ```
 >
 > **Example 3**
 >
 > ```text
-> Input: $num = "25"
-> Output: false
+> Input: $str = "zap"
+> Output: 29
+>
+> 'z' (index 19) = | 0 - 19| = 19
+> 'a' (index 10) = |19 - 10| = 9
+> 'p' (index 9)  = |10 - 9 | = 1
+> Total distance = 19 + 9 + 1 = 29
 > ```
 >
 > **Example 4**
 >
 > ```text
-> Input: $num = "937186"
-> Output: false
+> Input: $str = "qqq"
+> Output: 0
 >
-> Odd: 9,7,8 => 9 + 7 + 8 => 24
-> Even: 3,1,6 => 3 + 1 + 6 => 10
+> 'q' (index 0). Each 'q' in "qqq" is already at index 0, giving costs |0 - 0| = 0 for each step.
+> Total distance = 0 + 0 + 0 = 0
 > ```
 >
 > **Example 5**
 >
 > ```text
-> Input: $num = "998877"
-> Output: true
+> Input: $str = "wer"
+> Output: 3
+>
+> 'w' (index 1) = |0 - 1| = 1
+> 'e' (index 2) = |1 - 2| = 1
+> 'r' (index 3) = |2 - 3| = 1
+> Total distance = 1 + 1 + 1 = 3
 > ```
 
-My solution for this task is based on a similar idea as for the previous one: Let's compute the result in-place while we walk through the input data, then return a characteristic of what we gathered.
+I first set up a lookup hash for the positions of the keyboard keys. This way, I don't need to use `index(...)` to look for a position every time I process a character.
 
-In this case, I alternate adding to a balance or subtracting from it, depending on whether the position of the current digit is even or odd. This makes separate variables for the even and odd sum unnecessary.
-
-Maybe I should note that it doesn't really matter whether we do 0-based or 1-based indexing. This only reverses what is even and what is odd, and thus the balance will start counting in the other direction. But it only matters whether the balance is zero or not in the end.
+A typical idiom for setting up a hash with indexes uses a `map` call:
 
 ```perl
-use v5.40;
-use builtin qw( indexed );
-
-sub balanced_number( $num ) {
-    my $balance = 0;
-    for my ( $index, $digit ) ( indexed split "", $num ) {
-        $balance += $index % 2 == 0 ? $digit : -$digit;
-    }
-    return $balance == 0;
-}
+    my %pos = map { substr( "qwertyuiopasdfghjklzxcvbnm", $_, 1 ) => $_ } 0..25;
 ```
 
-There are two 'Modern Perl' concepts here worth being mentioned: the `indexed` builtin, and the multi-variable `for` loop. Both were introduced in Perl 5.36, and since Perl 5.40, both are not 'experimental' anymore, but stable parts of the language.
+There also is a nice and elegant way that uses a hash slice assignment. But this needs two statements, one for declaring the hash, one for assigning the values:
 
-The two concepts work well together, especially when you need the index *and* the value of each list element within the loop, as is the case here. They make for a concise and clear solution.
+```perl
+    my %pos;
+    @pos{ split //, "qwertyuiopasdfghjklzxcvbnm" } = 0..25;
+```
+
+With `use feature declared_refs`  (available since Perl 5.26, but still in 'experimental' status as of Perl 5.44), both the declaration and the assignment can be written in a single statement (even though you have to add two lines to your boilerplate code):
+
+```perl
+    use feature 'declared_refs';
+    no warnings 'experimental::declared_refs';
+
+    ( my \%pos )->@{ split "", "qwertyuiopasdfghjklzxcvbnm" } = 0..25;
+```
+
+Now, with the position lookup in place, the total distance can be calculated as the sum of the differences in distance between each key's position and its predecessor's.
+
+Walking through the keys, and having each key's predecessor accessible at the same time is a perfect use case for the `slide` function from `List::MoreUteils`. The predecessor and the key itself are available as special variables `$a`  and `$b` in `slide`'s code block. The distance between the two keys therefore is `abs( $pos{$b} - $pos{$a} )`.
+
+As the first key doesn't have a predecessor, but the starting position is defined to be on the keyboard's  `q` key, we prepend a `"q"` to the sequence of keys before 'sliding' through them.
+
+Now the result can be returned in one statement:
+
+```perl
+    return sum( slide { abs( $pos{$b} - $pos{$a} ) } "q", split "", $str);
+```
+
+This completes my solution for this task:
+
+```perl
+use v5.36;
+use feature 'declared_refs';
+no warnings 'experimental::declared_refs';
+
+use List::Util qw( sum );
+use List::MoreUtils qw( slide );
+
+sub total_distance( $str ) {
+    ( my \%pos )->@{ split "", "qwertyuiopasdfghjklzxcvbnm" } = 0..25;
+    return sum( slide { abs( $pos{$b} - $pos{$a} ) } "q", split "", $str);
+}
+```
 
 #### **Thank you for the challenge!**
