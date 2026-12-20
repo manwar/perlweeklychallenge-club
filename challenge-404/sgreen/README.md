@@ -1,3 +1,3 @@
-# The Weekly Challenge 403
+# The Weekly Challenge 404
 
-Blog: [Oddly balanced](https://dev.to/simongreennet/weekly-challenge-oddly-balanced-286a)
+Blog: 404 NOT FOUND :)
