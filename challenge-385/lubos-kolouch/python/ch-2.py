@@ -27,23 +27,31 @@ def remove_outermost_parentheses(s: str) -> str:
 
 
 class OutermostParenthesesExamples(unittest.TestCase):
+    """Tests for remove_outermost_parentheses."""
+
     def test_example_1(self) -> None:
+        """Verify example 1."""
         self.assertEqual(remove_outermost_parentheses("()()()"), "")
 
     def test_example_2(self) -> None:
+        """Verify example 2."""
         self.assertEqual(remove_outermost_parentheses("(((())))"), "((()))")
 
     def test_example_3(self) -> None:
+        """Verify example 3."""
         self.assertEqual(remove_outermost_parentheses("(()())(())"), "()()()")
 
     def test_example_4(self) -> None:
+        """Verify example 4."""
         self.assertEqual(remove_outermost_parentheses("()((()))()"), "(())")
 
     def test_example_5(self) -> None:
+        """Verify example 5."""
         self.assertEqual(remove_outermost_parentheses("(()(()))(()())"), "()(())()()")
 
 
 def main(argv: Sequence[str] | None = None) -> None:
+    """Run the embedded tests."""
     args = list(sys.argv[1:] if argv is None else argv)
     if not args:
         unittest.main(argv=[sys.argv[0]])

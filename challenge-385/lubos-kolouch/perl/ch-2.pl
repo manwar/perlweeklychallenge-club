@@ -9,10 +9,16 @@ no warnings 'experimental::signatures';
 
 ch-2.pl - Outermost Parentheses
 
+=head1 SYNOPSIS
+
+    perl ch-2.pl
+
 =head1 DESCRIPTION
 
 You are given a valid parentheses string.
 Write a script to return the string after removing the outermost parentheses of every primitive string in the primitive decomposition of the given string.
+
+Running the script with no arguments executes the embedded tests.
 
 =cut
 

@@ -17,27 +17,34 @@ def uncommon_words(sentence1: str, sentence2: str) -> list[str]:
 
 
 class UncommonWordsExamples(unittest.TestCase):
+    """Tests for uncommon_words."""
+
     def test_example_1(self) -> None:
+        """Verify example 1."""
         self.assertEqual(
             uncommon_words("apple banana apple", "banana orange"), ["orange"]
         )
 
     def test_example_2(self) -> None:
+        """Verify example 2."""
         self.assertEqual(
             uncommon_words("cat dog", "bird fish"),
             ["bird", "cat", "dog", "fish"],
         )
 
     def test_example_3(self) -> None:
+        """Verify example 3."""
         self.assertEqual(
             uncommon_words("the quick brown fox", "the quick"),
             ["brown", "fox"],
         )
 
     def test_example_4(self) -> None:
+        """Verify example 4."""
         self.assertEqual(uncommon_words("hello", "hello"), [])
 
     def test_example_5(self) -> None:
+        """Verify example 5."""
         self.assertEqual(
             uncommon_words("blue blue red", "red green green yellow"),
             ["yellow"],
@@ -45,6 +52,7 @@ class UncommonWordsExamples(unittest.TestCase):
 
 
 def main(argv: Sequence[str] | None = None) -> None:
+    """Run the embedded tests."""
     args = list(sys.argv[1:] if argv is None else argv)
     if not args:
         unittest.main(argv=[sys.argv[0]])
