@@ -9,11 +9,17 @@ no warnings 'experimental::signatures';
 
 ch-1.pl - Uncommon Words
 
+=head1 SYNOPSIS
+
+    perl ch-1.pl
+
 =head1 DESCRIPTION
 
 You are given two sentences.
 Write a script to return a list of all uncommon words, order is not important.
 An uncommon word is a word that appears exactly once in total across both sentences.
+
+Running the script with no arguments executes the embedded tests.
 
 =cut
 
