@@ -1,0 +1,28 @@
+local Luan = require "luan:Luan.luan"
+local ipairs = Luan.ipairs
+local Io = require "luan:Io.luan"
+local print = Io.print
+local String = require "luan:String.luan"
+
+local vowel_rx = String.regex("[aeiou]")
+local function remove_vowels(s)
+  return vowel_rx.gsub(s, "")
+end
+
+local examples = {
+    { ["in"] = "algorithm", out = "lgrthm"  },
+    { ["in"] = "uoiea",     out = ""        },
+    { ["in"] = "rhythms",   out = "rhythms" },
+    { ["in"] = "baaabaa",   out = "bb"      },
+    { ["in"] = "z",         out = "z"       },
+}
+
+for i, t in ipairs(examples) do
+    local nv = remove_vowels(t[ "in" ])
+--    print(t[ "in" ] .. ":" .. t[ "out" ] .. ":" .. nv)
+    if nv == t[ "out" ] then
+        print("ok - " .. t[ "in" ] .. ":" .. nv)
+    else
+        print("not ok - " .. t[ "in" ] .. ":" .. nv)
+    end
+end
