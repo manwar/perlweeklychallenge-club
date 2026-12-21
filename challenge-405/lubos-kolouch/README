@@ -1,11 +1,11 @@
-# The Weekly Challenge 404 - Lubos Kolouch
+# The Weekly Challenge 405 - Lubos Kolouch
 
-Solutions for Task 1 (Vowel Extractor) and Task 2 (Total Distance) in Perl and Python.
+Solutions for Task 1 (Single Character Delta) and Task 2 (Substring Counter) in Perl and Python.
 
-## Task 1: Vowel Extractor
-- Filter out every lowercase vowel (`a, e, i, o, u`) from the input string.
-- Preserve the relative order of all remaining characters, returning `""` if none remain.
+## Task 1: Single Character Delta
+- Exactly one insert, delete, or replace of a single character may turn `$source` into `$target`.
+- Equal lengths need exactly one differing position; lengths differing by one need a single skipped character in the longer string.
 
-## Task 2: Total Distance
-- Map each character of `'qwertyuiopasdfghjklzxcvbnm'` to its 0-based index.
-- Starting at index `0`, accumulate `|current_pos - next_pos|` for each character in the input string.
+## Task 2: Substring Counter
+- Split the string into maximal runs of identical characters.
+- A run of length `n` contributes `n * (n + 1) / 2` uniform substrings; sum over all runs.
