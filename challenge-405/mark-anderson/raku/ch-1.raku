@@ -12,7 +12,7 @@ sub single-character-delta($s, $t)
     if @s == @t
     {
         return False unless $i;
-        @s = flat @s[^$i], @t[$i], @s[$i^..*]
+        @s[$i] = @t[$i]
     }
 
     else
