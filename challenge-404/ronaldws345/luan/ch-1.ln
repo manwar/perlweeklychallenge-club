@@ -1,3 +1,8 @@
+--[[
+Implemented with Luan programmimg language,
+minimalist variant of Lua
+]]
+
 local Luan = require "luan:Luan.luan"
 local ipairs = Luan.ipairs
 local Io = require "luan:Io.luan"
@@ -21,8 +26,8 @@ for i, t in ipairs(examples) do
     local nv = remove_vowels(t[ "in" ])
 --    print(t[ "in" ] .. ":" .. t[ "out" ] .. ":" .. nv)
     if nv == t[ "out" ] then
-        print("ok - " .. t[ "in" ] .. ":" .. nv)
+        print("ok " .. i .. " - " .. t[ "in" ] .. ":" .. nv)
     else
-        print("not ok - " .. t[ "in" ] .. ":" .. nv)
+        print("not ok " .. i .. " - " .. t[ "in" ] .. ":" .. nv)
     end
 end

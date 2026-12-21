@@ -5,6 +5,9 @@ use v5.38;
 use Test::More;
 
 ################################################
+# Most of it copied from Mohammed Anwar but
+# added check for valid string parameter.
+#
 # Did not know about Perl regex //a
 # modifier and using here first time.
 ################################################
