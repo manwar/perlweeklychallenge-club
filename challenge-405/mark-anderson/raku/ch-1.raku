@@ -34,6 +34,5 @@ my %json = from-json "../../examples/json/ch-1.json".IO.slurp;
 
 for %json<examples>.flat -> $example
 {
-    next if ++$ == 4; # looks like a typo in example 4
     is single-character-delta($example<in>[0], $example<in>[1]), $example<out>, $example<name>
 }
