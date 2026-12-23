@@ -1,0 +1,88 @@
+%!PS
+
+% begin included library code
+% see https://codeberg.org/Firedrake/postscript-libraries/
+/all { % [a b] proc -> bool
+    1 dict begin
+    /p exch def
+    true exch
+    {
+        p not {
+            pop false
+            exit
+        } if
+    } forall
+    end
+} bind def
+
+/test.end {
+    ( ) print
+    test.count 0 gt {
+        (Passed ) print
+        test.pass (...) cvs print
+        (/) print
+        test.count (...) cvs print
+        ( \() print
+        test.pass 100 mul test.count idiv (...) cvs print
+        (%\)) print
+        (\r\n) print
+    } if
+} bind def
+
+/test.start {
+    print (:) print
+    /test.pass 0 def
+    /test.count 0 def
+    count /test.stack exch def
+} bind def
+
+/test {
+    /test.count test.count 1 add def
+    {
+        /test.pass test.pass 1 add def
+    } {
+        ( ) print
+        test.count (....) cvs print
+        (-fail) print
+    } ifelse
+    count /test.stack2 exch def
+    test.stack test.stack2 ne {
+        print
+        (Warning: stack deviation ) print
+        test.stack2 test.stack sub print
+        (\r\n) print
+    } if
+} bind def
+
+
+% end included library code
+
+/substringcounter {
+    0 dict begin
+    /a exch def
+    /i 0 def
+    0
+    {
+        i a length ge {
+            exit
+        } if
+        a length -1 i 1 add {
+            /j exch def
+            a i j i sub getinterval { a i get eq } all {
+                j i sub
+                dup 1 add mul 2 idiv add
+                /i j def
+                exit
+            } if
+        } for
+    } loop
+    end
+} bind def
+
+(substringcounter) test.start
+(zzzz) substringcounter 10 eq test
+(abcd) substringcounter 4 eq test
+(xxyyxx) substringcounter 9 eq test
+(bbbabbb) substringcounter 13 eq test
+(m) substringcounter 1 eq test
+test.end

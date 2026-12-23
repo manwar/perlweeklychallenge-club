@@ -1,0 +1,107 @@
+%!PS
+
+% begin included library code
+% see https://codeberg.org/Firedrake/postscript-libraries/
+/test.end {
+    ( ) print
+    test.count 0 gt {
+        (Passed ) print
+        test.pass (...) cvs print
+        (/) print
+        test.count (...) cvs print
+        ( \() print
+        test.pass 100 mul test.count idiv (...) cvs print
+        (%\)) print
+        (\r\n) print
+    } if
+} bind def
+
+/test {
+    /test.count test.count 1 add def
+    {
+        /test.pass test.pass 1 add def
+    } {
+        ( ) print
+        test.count (....) cvs print
+        (-fail) print
+    } ifelse
+    count /test.stack2 exch def
+    test.stack test.stack2 ne {
+        print
+        (Warning: stack deviation ) print
+        test.stack2 test.stack sub print
+        (\r\n) print
+    } if
+} bind def
+
+/test.start {
+    print (:) print
+    /test.pass 0 def
+    /test.count 0 def
+    count /test.stack exch def
+} bind def
+
+
+% end included library code
+
+% converted from https://en.wikipedia.org/wiki/Levenshtein_distance#Dynamic_programming
+/levenshteindistance {
+    0 dict begin
+    /t exch def
+    /n t length def
+    /s exch def
+    /m s length def
+    /d [
+        m 1 add {
+            [
+                n 1 add {
+                    0
+                } repeat
+            ]
+        } repeat
+    ] def
+    1 1 m {
+        /i exch def
+        d i get 0 i put
+    } for
+    1 1 n {
+        /i exch def
+        d 0 get i i put
+    } for
+    1 1 m {
+        /i exch def
+        1 1 n {
+            /j exch def
+            d i get j
+            1
+            s i 1 sub get t j 1 sub get eq {
+                pop 0
+            } if
+            d i 1 sub get j 1 sub get add % match or substitution
+            d i 1 sub get j get % deletion of s[i]
+            d i get j 1 sub get % insertion of t[j]
+            min 1 add
+            min
+            put
+        } for
+    } for
+    d m get n get
+    end
+} bind def
+
+(levenshteindistance) test.start
+(kitten) (sitting) levenshteindistance 3 eq test
+(rosettacode) (raisethysword) levenshteindistance 8 eq test
+test.end
+
+/singlecharacterdelta {
+    levenshteindistance 1 eq
+} bind def
+
+(singlecharacterdelta) test.start
+(ab) (acb) singlecharacterdelta test
+(1203) (1213) singlecharacterdelta test
+(a) () singlecharacterdelta test
+(cab) (ad) singlecharacterdelta not test
+(abc) (abc) singlecharacterdelta not test
+test.end
