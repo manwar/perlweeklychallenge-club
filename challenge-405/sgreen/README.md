@@ -1,3 +1,3 @@
-# The Weekly Challenge 404
+# The Weekly Challenge 405
 
-Blog: 404 NOT FOUND :)
+Blog: [Counting the difference](https://dev.to/simongreennet/weekly-challenge-counting-the-difference-2p29)

@@ -1,0 +1,19 @@
+local Io = require "luan:Io.luan"
+local print = Io.print
+
+local Tap = {}
+
+local test_no = 0
+
+function Tap.ok(is_ok, description)
+	test_no = test_no + 1
+	local fail = (is_ok and '') or 'not '
+	if description ~= nil and description ~= '' then
+		description = ' - ' .. description
+	else
+		description = ''
+	end
+	print(fail .. 'ok ' .. test_no .. description)
+end
+
+return Tap

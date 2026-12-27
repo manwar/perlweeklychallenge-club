@@ -21,4 +21,4 @@
 * [Task 2](elixir/ch-2.exs)
 
 ## Blog Post
-[Perl Weekly Challenge: 404 - Challenge Not Found](https://packy.dardan.com/b/17Q)
+[Perl Weekly Challenge: Take Off for the Holidays!](https://packy.dardan.com/b/17r)
