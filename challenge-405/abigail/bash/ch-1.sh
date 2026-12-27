@@ -38,7 +38,8 @@ do   set $line
            then ((j ++))
            fi
       done
-      if   ((i == j && i + 1 == ${#left} || i == j + 1))
+
+      if   ((j == ${#right}))
       then echo true
       else echo false
       fi

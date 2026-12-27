@@ -39,9 +39,8 @@ BEGIN {
     # The the second string is the largest, swap them.
     #
     if (r < 0) {
-        tmp   = left
-        left  = right
-        right = tmp
+        split (left,  rchars, "")
+        split (right, lchars, "")
     }
 
     #
@@ -55,5 +54,5 @@ BEGIN {
         }
     }
 
-    print i == j && i + 1 == length (lchars) || i == j + 1 ? "true" : "false"
+    print j == length (rchars) ? "true" : "false"
 }

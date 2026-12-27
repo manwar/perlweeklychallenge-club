@@ -47,7 +47,7 @@ func main () {
             }
             i ++
         }
-        if i == j && i + 1 == len (left) || i == j + 1 {
+        if j == len (right) {
             fmt . Printf ("true\n")
         } else {
             fmt . Printf ("false\n")

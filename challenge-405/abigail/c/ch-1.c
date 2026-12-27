@@ -53,17 +53,16 @@ int main (int argc, char ** argv) {
         }
 
         if (r < 0) {
-            char * tmp = left;
-            left       = right;
-            right      = tmp;
+            char * tmp = left;    int t = lsize;
+            left       = right;   lsize = rsize;
+            right      = tmp;     rsize = t;
         }
 
         int i, j;
         for (i = j = 0; i < lsize && j < rsize; i ++) {
             j += * (left + i) == * (right + j);
         }
-        printf ("%s\n", i == j && i + 1 == lsize || i == j + 1
-                        ? "true" : "false");
+        printf ("%s\n", j == rsize ? "true" : "false");
 
     }
     free (line);
