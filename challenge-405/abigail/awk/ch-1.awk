@@ -18,6 +18,8 @@ BEGIN {
         next
     }
 
+    split (left,  lchars, "")
+    split (right, rchars, "")
     #
     # If both strings are the same length, count the number of
     # positions where the corresponding characters differ. If there
@@ -25,8 +27,6 @@ BEGIN {
     # one string to the other by modifying a single character.
     #
     if (r == 0) {
-        split (left,  lchars, "")
-        split (right, rchars, "")
         diff = 0
         for (i in lchars) {
             if (lchars [i] != rchars [i]) {diff ++}
@@ -45,16 +45,15 @@ BEGIN {
     }
 
     #
-    # Try deleting each character from the longer string. If the
-    # result equals the shorter string, we can change by a single
-    # delete (or a single addition if we just swapped the strings).
+    # Find out whether we can skip a single character from the first
+    # string to get the second string
     #
-    for (i = 1; i <= length (left); i ++) {
-        if (right == substr (left, 1, i - 1) substr (left, i + 1)) {
-            print "true"
-            next
+    diff = 0
+    for (i = j = 0; i < length (lchars) && j < length (rchars); i ++) {
+        if (lchars [i] == rchars [j]) {
+            j ++
         }
     }
 
-    print "false"
+    print i == j && i + 1 == length (lchars) || i == j + 1 ? "true" : "false"
 }
