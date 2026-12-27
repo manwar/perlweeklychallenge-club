@@ -5,9 +5,9 @@ BEGIN {
 }
 
 {
-    left  = $1
-    right = $2
-    r = length (left) - length (right)
+    source = $1
+    target = $2
+    r = length (source) - length (target)
 
     #
     # If the lengths differ by more than 1, you can't change one to
@@ -18,8 +18,8 @@ BEGIN {
         next
     }
 
-    split (left,  lchars, "")
-    split (right, rchars, "")
+    split (source, schars, "")
+    split (target, tchars, "")
     #
     # If both strings are the same length, count the number of
     # positions where the corresponding characters differ. If there
@@ -28,8 +28,8 @@ BEGIN {
     #
     if (r == 0) {
         diff = 0
-        for (i in lchars) {
-            if (lchars [i] != rchars [i]) {diff ++}
+        for (i in schars) {
+            if (schars [i] != tchars [i]) {diff ++}
         }
         print diff == 1 ? "true" : "false"
         next
@@ -39,8 +39,8 @@ BEGIN {
     # The the second string is the largest, swap them.
     #
     if (r < 0) {
-        split (left,  rchars, "")
-        split (right, lchars, "")
+        split (source, tchars, "")
+        split (target, schars, "")
     }
 
     #
@@ -48,11 +48,11 @@ BEGIN {
     # string to get the second string
     #
     diff = 0
-    for (i = j = 0; i < length (lchars) && j < length (rchars); i ++) {
-        if (lchars [i] == rchars [j]) {
+    for (i = j = 0; i < length (schars) && j < length (tchars); i ++) {
+        if (schars [i] == tchars [j]) {
             j ++
         }
     }
 
-    print j == length (rchars) ? "true" : "false"
+    print j == length (tchars) ? "true" : "false"
 }

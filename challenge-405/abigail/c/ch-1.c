@@ -12,15 +12,15 @@ int main (int argc, char ** argv) {
          * Parse the input. Find the start of the second string.
          * Count the lengths.
          */
-        char * ptr   = line;
-        char * left  = line;
-        char * right = NULL;
-        int lsize = 0;
-        int rsize = 0;
+        char * ptr    = line;
+        char * source = line;
+        char * target = NULL;
+        int ssize = 0;
+        int tsize = 0;
         while (* ptr) {
             if (* ptr == ';') {
-                if (right == NULL) {
-                    right = ptr + 1;
+                if (target == NULL) {
+                    target = ptr + 1;
                 }
                 * ptr ++ = NUL;
                 continue;
@@ -29,13 +29,13 @@ int main (int argc, char ** argv) {
                 * ptr ++ = NUL;
                 continue;
             }
-            if (right == NULL) {lsize ++;}
-            else               {rsize ++;}
+            if (target == NULL) {ssize ++;}
+            else                {tsize ++;}
 
             ptr ++;
         }
 
-        int r = lsize - rsize;
+        int r = ssize - tsize;
         if (r < -1 || r > 1) {
             printf ("false\n");
             continue;
@@ -43,8 +43,8 @@ int main (int argc, char ** argv) {
 
         if (r == 0) {
             int diff = 0;
-            for (int i = 0; * (left + i); i ++) {
-                if (* (left + i) != * (right + i)) {
+            for (int i = 0; * (source + i); i ++) {
+                if (* (source + i) != * (target + i)) {
                     diff ++;
                 }
             }
@@ -53,16 +53,16 @@ int main (int argc, char ** argv) {
         }
 
         if (r < 0) {
-            char * tmp = left;    int t = lsize;
-            left       = right;   lsize = rsize;
-            right      = tmp;     rsize = t;
+            char * tmp = source;  int t = ssize;
+            source     = target;  ssize = tsize;
+            target     = tmp;     tsize = t;
         }
 
         int i, j;
-        for (i = j = 0; i < lsize && j < rsize; i ++) {
-            j += * (left + i) == * (right + j);
+        for (i = j = 0; i < ssize && j < tsize; i ++) {
+            j += * (source + i) == * (target + j);
         }
-        printf ("%s\n", j == rsize ? "true" : "false");
+        printf ("%s\n", j == tsize ? "true" : "false");
 
     }
     free (line);

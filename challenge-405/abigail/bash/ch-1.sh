@@ -4,10 +4,10 @@ IFS=";"
 
 while read line
 do   set $line
-     left=$1
-     right=$2
+     source=$1
+     target=$2
 
-     ((r = ${#left} - ${#right}))
+     ((r = ${#source} - ${#target}))
      if   ((r < -1 || r > 1))
      then echo false
           continue
@@ -15,8 +15,8 @@ do   set $line
 
      if   ((r == 0))
      then ((diff = 0))
-          for ((i = 0; i < ${#left}; i ++))
-          do  if   [[ ${left:$i:1} != ${right:$i:1} ]]
+          for ((i = 0; i < ${#source}; i ++))
+          do  if   [[ ${source:$i:1} != ${target:$i:1} ]]
               then ((diff ++))
               fi
           done
@@ -28,18 +28,18 @@ do   set $line
       fi
 
       if   ((r < 0))
-      then tmp=$left
-           left=$right
-           right=$tmp
+      then tmp=$source
+           source=$target
+           target=$tmp
       fi
 
-      for  ((i = j = 0; i < ${#left} && j < ${#right}; i ++))
-      do   if   [[ ${left:$i:1} == ${right:$j:1} ]]
+      for  ((i = j = 0; i < ${#source} && j < ${#target}; i ++))
+      do   if   [[ ${source:$i:1} == ${target:$j:1} ]]
            then ((j ++))
            fi
       done
 
-      if   ((j == ${#right}))
+      if   ((j == ${#target}))
       then echo true
       else echo false
       fi
