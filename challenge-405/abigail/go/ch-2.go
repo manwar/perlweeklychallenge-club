@@ -18,10 +18,9 @@ func main () {
         cur_l := 0
         prev  := ' '
         for _, ch := range (strings . TrimSpace (line)) {
-            if prev == ch {
-                cur_l ++
-            } else {
-                cur_l = 1
+            switch ch {
+                case prev: cur_l ++
+                default:   cur_l = 1
             }
             total += cur_l
             prev   = ch
