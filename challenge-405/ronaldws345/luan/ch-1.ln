@@ -1,0 +1,59 @@
+--[[
+Implemented with Luan programmimg language,
+minimalist variant of Lua
+]]
+
+local Luan = require "luan:Luan.luan"
+local ipairs = Luan.ipairs
+local error = Luan.error
+local Table = require "luan:Table.luan"
+local Math = require "luan:Math.luan"
+local abs = Math.abs
+local Io = require "luan:Io.luan"
+local print = Io.print
+local String = require "luan:String.luan"
+
+local Tap = require "file:Tap.ln"
+local ok = Tap.ok
+
+local examples = {
+    { source = "ab", target = "acb", out = true },
+    { source = "1203", target = "1213", out = true },
+    { source = "a", target = "", out = true },
+    { source = "cab", target = "ad", out = false },
+    { source = "abc", target = "abc", out = false },
+}
+
+local function one_edit(s, t)
+    local s_len, t_len = #s, #t
+
+    if abs(s_len - t_len) > 1 or s == t then
+        return false
+    end
+
+    local i, j, edits = 1, 1, 0
+
+    while i <= s_len and j <= t_len do
+        if String.sub(s, i, i) == String.sub(t, j, j) then
+	    i, j = i + 1, j+ 1
+	else
+	    if s_len == t_len then
+	        i, j = i + 1, j+ 1
+	    elseif s_len < t_len then
+	        j = j + 1
+	    else
+	        i = i + 1
+	    end
+	    edits = edits + 1
+	    if edits > 1 then
+	        return false
+	    end
+	end
+    end
+    return true;
+end
+
+for _, e in ipairs(examples) do
+    local description = e['source'] .. ':' .. e['target']
+    ok(one_edit(e['source'], e['target']) == e['out'], description)
+end

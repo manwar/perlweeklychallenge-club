@@ -5,12 +5,25 @@ minimalist variant of Lua
 
 local Luan = require "luan:Luan.luan"
 local ipairs = Luan.ipairs
+local error = Luan.error
+local Table = require "luan:Table.luan"
 local Io = require "luan:Io.luan"
 local print = Io.print
 local String = require "luan:String.luan"
 
-local vowel_rx = String.regex("[aeiou]")
+local Tap = require "file:Tap.ln"
+local ok = Tap.ok
+
+local vowel_rx = String.regex('[aeiou]')
+local english_lower_letter_rx = String.regex('^[a-z\\s]*$')
 local function remove_vowels(s)
+  if Luan.type(s) ~= "string" then
+    error("invalid parameter to remove_vowels - must be string")
+  end
+  if not english_lower_letter_rx.matches(s) then
+    error("invalid parameter to remove_vowels - must be lower case letters")
+  end
+
   return vowel_rx.gsub(s, "")
 end
 
@@ -25,9 +38,20 @@ local examples = {
 for i, t in ipairs(examples) do
     local nv = remove_vowels(t[ "in" ])
 --    print(t[ "in" ] .. ":" .. t[ "out" ] .. ":" .. nv)
-    if nv == t[ "out" ] then
-        print("ok " .. i .. " - " .. t[ "in" ] .. ":" .. nv)
-    else
-        print("not ok " .. i .. " - " .. t[ "in" ] .. ":" .. nv)
-    end
+    ok(nv == t[ "out" ], t[ "in" ] .. ':' .. t[ 'out' ])
+end
+
+local invalid_param = Table.pack("ABC", nil, "can't")
+
+local range = Luan.range
+local invalid_rx = String.regex("^invalid parameter");
+for i in range(1, invalid_param.n) do
+  local p = invalid_param[ i ]
+  local e1 = ""
+  try remove_vowels(p)
+  catch e
+    e1 = e.message
+  end
+
+  ok(invalid_rx.matches(e1), 'invalid test')
 end
