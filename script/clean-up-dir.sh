@@ -1,3 +1,4 @@
+find . -name "*.ln" -delete
 find . -name "*.jai" -delete
 find . -name "*.ha" -delete
 find . -name "*.cm" -delete
