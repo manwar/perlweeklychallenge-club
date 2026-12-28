@@ -1,7 +1,7 @@
-# Solutions to weekly challenge 405 by Bob Lied
+# Solutions to weekly challenge 406 by Bob Lied
 
-- [The Task](https://theweeklychallenge.org/blog/perl-weekly-challenge-405/)
+- [The Task](https://theweeklychallenge.org/blog/perl-weekly-challenge-406/)
 
-- [The Solution](https://github.com/boblied/perlweeklychallenge-club/tree/master/challenge-405/bob-lied)
+- [The Solution](https://github.com/boblied/perlweeklychallenge-club/tree/master/challenge-406/bob-lied)
 
 - [Blog](https://dev.to/boblied/)
