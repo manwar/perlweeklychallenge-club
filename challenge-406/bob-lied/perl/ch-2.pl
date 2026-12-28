@@ -13,7 +13,7 @@
 # equal scores. The score of a string is the sum of the positions of its
 # characters in the alphabets: a=1, b=2 etc.
 # Example 1 Input: $str = "aa" Output: true
-#   Split at i = 0: Left "b" = 2, Right "b" = 2
+#   Split at i = 0: Left "a" = 1, Right "a" = 1
 # Example 2 Input: $str = "az" Output: false
 #   Split at i = 0: Left "a" = 1, Right "z" = 26
 # Example 3 Input: $str = "fcba" Output: true
@@ -50,19 +50,22 @@ for ( @ARGV )
 #=============================================================================
 sub task($str)
 {
-    my @w = do {
-        use constant A => ord("a") - 1;
-        map { ord($_) - A } split(//, $str);
+    # Convert into a list of letter values
+    my @score = do {
+        use constant BASE => ord("a") - 1;
+        map { ord($_) - BASE } split(//, $str);
     };
 
+    # Score of left and right sides, initially all on right
     my ($left, $right) = do {
         use List::Util qw/sum0/;
-        (0, sum0(@w));
+        (0, sum0(@score));
     };
 
-    while ( @w && $left != $right )
+    # Move scores from right to left and check for balance.
+    while ( @score && $left != $right )
     {
-        $left  += (my $weight = shift @w);
+        $left  += (my $weight = shift @score);
         $right -= $weight;
     }
     return $left == $right;

@@ -40,9 +40,17 @@ say task($_) for ( @ARGV );
 #=============================================================================
 sub task($str)
 {
-    my $mid = length($str) - 2;
+    my $midSize = length($str) - 2;
 
-    return $mid > 0 ? ( substr($str, 0, 1) ."$mid". substr($str, -1)) : $str;
+    if ( $midSize > 0 )
+    {
+        # Option 1: Extract first and last character
+        # $str = ( substr($str, 0, 1) .$midSize. substr($str, -1) );
+
+        # Or, replace all but outside characters with length, only one substr operation
+        substr($str, 1, $midSize, $midSize);
+    }
+    return $str;
 }
 
 sub runTest
