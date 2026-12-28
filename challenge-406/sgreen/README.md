@@ -1,3 +1,3 @@
-# The Weekly Challenge 405
+# The Weekly Challenge 406
 
-Blog: [Counting the difference](https://dev.to/simongreennet/weekly-challenge-counting-the-difference-2p29)
+Blog: [Any short string](https://dev.to/simongreennet/weekly-challenge-any-short-string-22d7)
