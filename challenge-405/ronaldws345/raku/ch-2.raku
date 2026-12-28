@@ -10,7 +10,7 @@
     formula under the covers and it looks
     clearer to me as a call to the sum method
     on the range. In old Perl add it to
-    Math::Util ?
+    Math::Utils ?
 ]
 
 use Test;
