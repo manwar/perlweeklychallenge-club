@@ -21,4 +21,4 @@
 * [Task 2](elixir/ch-2.exs)
 
 ## Blog Post
-[Perl Weekly Challenge: Take Off for the Holidays!](https://packy.dardan.com/b/17r)
+[Perl Weekly Challenge: A heart of stone can turn to clay](https://packy.dardan.com/b/18k)
