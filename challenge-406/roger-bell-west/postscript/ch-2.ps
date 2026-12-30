@@ -1,0 +1,104 @@
+%!PS
+
+% begin included library code
+% see https://codeberg.org/Firedrake/postscript-libraries/
+/test.start {
+    print (:) print
+    /test.pass 0 def
+    /test.count 0 def
+    count /test.stack exch def
+} bind def
+
+/s2a {
+    [ exch { } forall ]
+} bind def
+
+/reduce { % array proc -> value
+    2 dict begin
+    /p exch def
+    /a exch def
+    a 0 get
+    1 1 a length 1 sub {
+        a exch get
+        p
+    } for
+    end
+} bind def
+
+/map { % array proc -> array
+    2 dict begin
+    /p exch def
+    [ exch
+      {
+          p
+      } forall
+    ]
+    end
+} bind def
+
+/test.end {
+    ( ) print
+    test.count 0 gt {
+        (Passed ) print
+        test.pass (...) cvs print
+        (/) print
+        test.count (...) cvs print
+        ( \() print
+        test.pass 100 mul test.count idiv (...) cvs print
+        (%\)) print
+        (\r\n) print
+    } if
+} bind def
+
+/test {
+    /test.count test.count 1 add def
+    {
+        /test.pass test.pass 1 add def
+    } {
+        ( ) print
+        test.count (....) cvs print
+        (-fail) print
+    } ifelse
+    count /test.stack2 exch def
+    test.stack test.stack2 ne {
+        print
+        (Warning: stack deviation ) print
+        test.stack2 test.stack sub print
+        (\r\n) print
+    } if
+} bind def
+
+
+% end included library code
+
+/equalscore {
+    0 dict begin
+    /achar (a) 0 get 1 sub def
+    s2a { achar sub } map /a exch def
+    /t a { add } reduce def
+    t 2 mod 0 eq {
+        false
+        /t2 t 2 idiv def
+        /ta 0 def
+        a {
+            ta add /ta exch def
+            ta t2 eq {
+                pop true
+            } if
+            ta t2 ge {
+                exit
+            } if
+        } forall
+    } {
+        false
+    } ifelse
+    end
+} bind def
+
+(equalscore) test.start
+(aa) equalscore test
+(az) equalscore not test
+(fcba) equalscore test
+(aaaa) equalscore test
+(abed) equalscore not test
+test.end
